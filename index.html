@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penalty Shootout - Football Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h1>PENALTY SHOOTOUT</h1>
+            <p class="tagline">5-Kick Football Shootout Game</p>
+        </header>
+
+        <!-- Start / Setup Screen -->
+        <section id="setupScreen" class="card">
+            <h2>Match Setup</h2>
+            <p class="info-text">
+                Pick a corner of the goal, time the power bar in the green zone, and beat the goalkeeper over 5 penalty kicks.
+            </p>
+
+            <form id="setupForm" novalidate>
+                <div class="form-group">
+                    <label for="playerName">Player Name</label>
+                    <input type="text" id="playerName" placeholder="Enter your name" autocomplete="off">
+                    <span id="playerError" class="error-msg"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="teamName">Team Name</label>
+                    <input type="text" id="teamName" placeholder="e.g., Blue Strikers" autocomplete="off">
+                    <span id="teamError" class="error-msg"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty">Goalkeeper Difficulty</label>
+                    <select id="difficulty">
+                        <option value="">-- Select Difficulty --</option>
+                        <option value="easy">Easy (Slow Power Bar)</option>
+                        <option value="medium">Medium (Normal Speed)</option>
+                        <option value="hard">Hard (Fast Power Bar)</option>
+                    </select>
+                    <span id="diffError" class="error-msg"></span>
+                </div>
+
+                <button type="submit" class="btn primary-btn">Start Match</button>
+            </form>
+        </section>
+
+        <!-- Main Match Screen -->
+        <section id="gameScreen" class="hidden">
+            <!-- Scoreboard -->
+            <div class="scoreboard">
+                <div class="score-box">
+                    <span id="displayTeam" class="score-label">TEAM</span>
+                    <span id="playerScore" class="score-num">0</span>
+                </div>
+                <div class="score-box center-box">
+                    <span class="score-label">KICK</span>
+                    <span id="kickCounter" class="kick-num">1 / 5</span>
+                    <span id="displayPlayer" class="player-sub">-</span>
+                </div>
+                <div class="score-box">
+                    <span class="score-label">CPU UNITED</span>
+                    <span id="cpuScore" class="score-num">0</span>
+                </div>
+            </div>
+
+            <!-- 5-Kick Tracker -->
+            <div class="kick-tracker">
+                <span class="tracker-label">Your Kicks:</span>
+                <div class="dots-row">
+                    <span id="dot1" class="kick-dot"></span>
+                    <span id="dot2" class="kick-dot"></span>
+                    <span id="dot3" class="kick-dot"></span>
+                    <span id="dot4" class="kick-dot"></span>
+                    <span id="dot5" class="kick-dot"></span>
+                </div>
+            </div>
+
+            <!-- Football Pitch & Goal -->
+            <div class="pitch">
+                <div class="goal-frame">
+                    <div class="goal-zones">
+                        <button type="button" id="zone-left" class="zone-btn" onclick="selectDirection('left')">LEFT</button>
+                        <button type="button" id="zone-center" class="zone-btn" onclick="selectDirection('center')">CENTER</button>
+                        <button type="button" id="zone-right" class="zone-btn" onclick="selectDirection('right')">RIGHT</button>
+                    </div>
+
+                    <div id="keeper" class="keeper pos-center">GK</div>
+                </div>
+
+                <div class="penalty-area">
+                    <div id="ball" class="ball"></div>
+                    <div class="penalty-spot"></div>
+                </div>
+
+                <p id="shotMessage" class="shot-msg">Step 1: Click LEFT, CENTER, or RIGHT inside the goal.</p>
+            </div>
+
+            <!-- Power Meter & Shoot Control -->
+            <div class="controls-box">
+                <div class="power-header">
+                    <span>Shot Power Meter</span>
+                    <span id="selectedDirText">Target: None</span>
+                </div>
+
+                <div class="power-bar">
+                    <div class="zone-sweet"></div>
+                    <div id="powerMarker" class="power-marker"></div>
+                </div>
+
+                <div class="power-legend">
+                    <span>Too Weak (Red)</span>
+                    <span>Sweet Spot (Green)</span>
+                    <span>Over Bar (Red)</span>
+                </div>
+
+                <span id="shotError" class="error-msg"></span>
+                <button type="button" id="shootBtn" class="btn primary-btn" onclick="shootBall()">Shoot Ball (Space)</button>
+            </div>
+
+            <!-- Match Commentary Log -->
+            <div class="commentary-box">
+                <h3>Match Commentary</h3>
+                <ul id="commentaryLog"></ul>
+            </div>
+        </section>
+
+        <!-- Full-Time Result Screen -->
+        <section id="resultScreen" class="card hidden">
+            <h2 id="resultTitle">FULL TIME</h2>
+            <p id="resultSummary" class="info-text"></p>
+
+            <table class="stats-table">
+                <tr>
+                    <th>Player</th>
+                    <td id="resPlayer">-</td>
+                </tr>
+                <tr>
+                    <th>Team</th>
+                    <td id="resTeam">-</td>
+                </tr>
+                <tr>
+                    <th>Final Score</th>
+                    <td id="resScore">-</td>
+                </tr>
+                <tr>
+                    <th>Shot Accuracy</th>
+                    <td id="resAccuracy">-</td>
+                </tr>
+                <tr>
+                    <th>Difficulty</th>
+                    <td id="resDiff">-</td>
+                </tr>
+            </table>
+
+            <div class="btn-row">
+                <button type="button" class="btn primary-btn" onclick="startMatch()">Play Again</button>
+                <button type="button" class="btn secondary-btn" onclick="goToSetup()">Change Setup</button>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Penalty Shootout | Interactive Web Application
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
